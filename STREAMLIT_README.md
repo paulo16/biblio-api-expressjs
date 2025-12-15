@@ -1,33 +1,51 @@
-# Installation et utilisation de l'application Streamlit
+# 🎨 Interface Streamlit - Guide Complet
 
-## 🚀 Installation
+## 📖 Description
+L'application Streamlit fournit une interface graphique moderne pour interagir avec l'API Bibliothèque Express.js. Elle permet aux étudiants de visualiser et tester toutes les fonctionnalités de l'API sans avoir à utiliser Postman ou cURL.
 
-### 1. Installer Python (si pas déjà installé)
-Télécharger Python 3.8+ depuis https://www.python.org/
+## 🚀 Installation et Configuration
 
-### 2. Installer les dépendances Python
+### 1. Prérequis
+- **Python 3.8+** installé sur votre système
+- **API Express.js** fonctionnelle (voir README principal)
+- **MySQL** configuré avec la base `bibliotheque_db`
+
+### 2. Installer Python (si nécessaire)
 ```bash
+# Windows: Télécharger depuis https://www.python.org/
+# macOS: brew install python3
+# Linux: sudo apt install python3 python3-pip
+```
+
+### 3. Installer les dépendances Python
+```bash
+# Dans le dossier du projet
 pip install -r requirements.txt
 ```
 
-### 3. S'assurer que l'API Express.js est démarrée
+### 4. Vérifier que l'API fonctionne
 ```bash
-cd bibliotheque-api
-node server.js
+# Dans un premier terminal
+npm run dev
 ```
-L'API doit être accessible sur http://localhost:3000
+➡️ L'API doit être accessible sur `http://localhost:3000`
 
-## 🎯 Lancement de l'application Streamlit
+## 🎯 Démarrage de l'Interface Streamlit
 
-### Méthode 1: Script automatique (Windows)
+### Méthode 1: Script Windows (recommandée)
 ```bash
+# Double-clic sur le fichier ou en ligne de commande:
 run_streamlit.bat
 ```
 
-### Méthode 2: Ligne de commande
+### Méthode 2: Ligne de commande manuelle
 ```bash
-streamlit run app_streamlit.py --server.port 8501 --server.address localhost
+# Dans un second terminal (pendant que l'API tourne)
+streamlit run app_streamlit.py
 ```
+
+### 3. Accès à l'interface
+➡️ Ouvrir le navigateur sur `http://localhost:8501`
 
 L'application sera accessible sur **http://localhost:8501**
 

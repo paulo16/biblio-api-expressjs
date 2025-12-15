@@ -13,20 +13,23 @@ Une API REST complète pour la gestion d'une bibliothèque, construite avec Expr
 - ✅ **Validation** - Validation complète des données
 - ✅ **Gestion d'erreurs** - Gestion centralisée des erreurs
 - ✅ **Relations** - Auteurs ↔ Livres ↔ Emprunts ↔ Utilisateurs
+- 🎨 **Interface Streamlit** - Interface graphique pour consommer l'API
 
 ## 📋 Prérequis
 
-- Node.js (v14 ou supérieur)
-- MySQL (8.0 ou supérieur)
-- npm
+- **Node.js** (v14 ou supérieur)
+- **MySQL** (8.0 ou supérieur)
+- **npm**
+- **Python** (3.8 ou supérieur) - pour l'interface Streamlit
+- **pip** - gestionnaire de paquets Python
 
 ## 🔧 Installation
 
 ### 1. Cloner le projet
 
 ```bash
-git clone <url-du-repo>
-cd bibliotheque-api
+git clone https://github.com/paulo16/biblio-api-expressjs.git
+cd biblio-api-expressjs
 ```
 
 ### 2. Installer les dépendances
@@ -84,11 +87,55 @@ npm start
 
 L'API sera disponible sur `http://localhost:3000`
 
+## 🎨 Interface Streamlit (Optionnelle)
+
+Pour une interface graphique permettant de consommer l'API :
+
+### 1. Installer les dépendances Python
+
+```bash
+# Installer Python si pas encore fait
+# Puis installer les dépendances
+pip install -r requirements.txt
+```
+
+### 2. Lancer l'interface Streamlit
+
+#### Option A : Script automatique (Windows)
+
+```bash
+# Double-cliquer sur le fichier ou exécuter :
+run_streamlit.bat
+```
+
+#### Option B : Commande manuelle
+
+```bash
+# S'assurer que l'API Express.js est démarrée sur localhost:3000
+streamlit run app_streamlit.py --server.port 8501
+```
+
+### 3. Accéder à l'interface
+
+- **Streamlit** : `http://localhost:8501`
+- **API Express** : `http://localhost:3000`
+
+### 📱 Fonctionnalités de l'interface Streamlit
+
+- 🔐 **Authentification** - Inscription et connexion
+- 📊 **Tableau de bord** - Statistiques et graphiques
+- 👥 **Gestion des auteurs** - Interface CRUD complète
+- 📚 **Gestion des livres** - Interface CRUD avec upload d'images
+- 📋 **Gestion des emprunts** - Emprunter et retourner
+- 🔍 **Recherche avancée** - Filtres et tri
+- 📈 **Analytics** - Graphiques et statistiques
+
 ## 📚 Documentation API
 
 ### 🔐 Authentification
 
 #### Inscription
+
 ```http
 POST /api/auth/register
 Content-Type: application/json
@@ -102,6 +149,7 @@ Content-Type: application/json
 ```
 
 #### Connexion
+
 ```http
 POST /api/auth/login
 Content-Type: application/json
@@ -113,6 +161,7 @@ Content-Type: application/json
 ```
 
 #### Profil utilisateur
+
 ```http
 GET /api/auth/me
 Authorization: Bearer <token>
@@ -121,16 +170,19 @@ Authorization: Bearer <token>
 ### ✍️ Auteurs
 
 #### Lister tous les auteurs
+
 ```http
 GET /api/auteurs?search=Hugo&nationalite=Française&page=1&limit=10
 ```
 
 #### Obtenir un auteur
+
 ```http
 GET /api/auteurs/:id
 ```
 
 #### Créer un auteur (admin uniquement)
+
 ```http
 POST /api/auteurs
 Authorization: Bearer <token>
@@ -146,6 +198,7 @@ Content-Type: application/json
 ```
 
 #### Modifier un auteur (admin uniquement)
+
 ```http
 PUT /api/auteurs/:id
 Authorization: Bearer <token>
@@ -157,6 +210,7 @@ Content-Type: application/json
 ```
 
 #### Supprimer un auteur (admin uniquement)
+
 ```http
 DELETE /api/auteurs/:id
 Authorization: Bearer <token>
@@ -165,16 +219,19 @@ Authorization: Bearer <token>
 ### 📚 Livres
 
 #### Lister tous les livres
+
 ```http
 GET /api/livres?search=Harry&genre=Fantasy&auteur=Rowling&disponible=true&page=1&limit=10
 ```
 
 #### Obtenir un livre
+
 ```http
 GET /api/livres/:id
 ```
 
 #### Créer un livre (admin uniquement)
+
 ```http
 POST /api/livres
 Authorization: Bearer <token>
@@ -192,6 +249,7 @@ Content-Type: application/json
 ```
 
 #### Modifier un livre (admin uniquement)
+
 ```http
 PUT /api/livres/:id
 Authorization: Bearer <token>
@@ -203,6 +261,7 @@ Content-Type: application/json
 ```
 
 #### Supprimer un livre (admin uniquement)
+
 ```http
 DELETE /api/livres/:id
 Authorization: Bearer <token>
@@ -211,18 +270,21 @@ Authorization: Bearer <token>
 ### 📖 Emprunts
 
 #### Lister ses emprunts / tous les emprunts (admin)
+
 ```http
 GET /api/emprunts?statut=emprunte&page=1&limit=10
 Authorization: Bearer <token>
 ```
 
 #### Obtenir un emprunt
+
 ```http
 GET /api/emprunts/:id
 Authorization: Bearer <token>
 ```
 
 #### Emprunter un livre
+
 ```http
 POST /api/emprunts
 Authorization: Bearer <token>
@@ -234,12 +296,14 @@ Content-Type: application/json
 ```
 
 #### Retourner un livre
+
 ```http
 PUT /api/emprunts/:id/retour
 Authorization: Bearer <token>
 ```
 
 #### Statistiques des emprunts (admin uniquement)
+
 ```http
 GET /api/emprunts/stats
 Authorization: Bearer <token>
@@ -340,6 +404,47 @@ Pour déployer en production :
 ## 📄 Licence
 
 MIT License - Voir le fichier LICENSE pour plus de détails.
+
+## ⚡ Démarrage Rapide pour Étudiants
+
+### 🚀 Option 1: API seulement
+
+```bash
+git clone https://github.com/paulo16/biblio-api-expressjs.git
+cd biblio-api-expressjs
+npm install
+cp .env.example .env
+# Modifier .env avec vos paramètres MySQL
+npm run dev
+```
+
+➡️ API disponible sur `http://localhost:3000`
+
+### 🎨 Option 2: API + Interface Streamlit
+
+```bash
+git clone https://github.com/paulo16/biblio-api-expressjs.git
+cd biblio-api-expressjs
+
+# 1. Démarrer l'API (Terminal 1)
+npm install
+cp .env.example .env
+# Modifier .env avec vos paramètres MySQL
+npm run dev
+
+# 2. Démarrer Streamlit (Terminal 2)
+pip install -r requirements.txt
+streamlit run app_streamlit.py
+```
+
+➡️ Interface sur `http://localhost:8501`
+
+### 📋 Points d'Attention
+
+- ⚠️ **MySQL** : Créer la base `bibliotheque_db` avant de démarrer
+- ⚠️ **Python** : Version 3.8+ requise pour Streamlit
+- ⚠️ **Ports** : API sur 3000, Streamlit sur 8501
+- ⚠️ **Ordre** : Toujours démarrer l'API avant Streamlit
 
 ---
 
